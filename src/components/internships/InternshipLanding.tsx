@@ -57,33 +57,50 @@ const FIRST_PARTY_REVIEWS = REVIEWS.filter((r) => r.sourceKind === "first-party"
 
 const IMG = "/images/internships";
 
-/** Full-bleed story chapter: photo, dark wash, big line. */
-function Chapter({
-  n,
-  title,
-  line,
-  img,
-  alt,
-  illustrative = false,
-}: {
-  n: string;
-  title: string;
-  line: string;
-  img: string;
-  alt: string;
-  illustrative?: boolean;
-}) {
+
+/** Illustrative product screen: the five checks of a practice case. No outcomes shown. */
+function CaseWorkspace() {
+  const rows: Array<[string, string, string[]]> = [
+    ["1", "Is the case valid?", ["Patient", "Reporter", "Suspect drug", "Event"]],
+    ["2", "Code the event", ["MedDRA hierarchy", "Preferred term"]],
+    ["3", "Seriousness and causality", ["Criteria", "Expectedness"]],
+    ["4", "Reporting clock", ["7-day", "15-day"]],
+    ["5", "Write the narrative", ["CIOMS-I", "MedWatch"]],
+  ];
   return (
-    <section className="int-chapter" aria-label={`Chapter ${n}: ${title}`}>
-      <img className="int-chapter__img" src={`${IMG}/${img}.webp`} alt={alt} loading="lazy" decoding="async" />
-      <div className="int-chapter__wash" />
-      <div className="int-wrap int-chapter__body int-reveal">
-        <span className="int-chapter__n">Chapter {n}</span>
-        <h2 className="int-chapter__title">{title}</h2>
-        <p className="int-chapter__line">{line}</p>
+    <div className="int-win" role="img" aria-label="Illustration of the practice case workspace with five checks">
+      <div className="int-win__bar">
+        <span /><span /><span />
+        <b>Practice case · synthetic data</b>
       </div>
-      {illustrative ? <span className="int-chapter__tag">Illustrative image</span> : null}
-    </section>
+      <ol className="int-win__list">
+        {rows.map(([n, t, chips]) => (
+          <li key={n}>
+            <span className="int-win__n">{n}</span>
+            <div>
+              <div className="int-win__t">{t}</div>
+              <div className="int-win__chips">
+                {chips.map((c) => (<em key={c}>{c}</em>))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="int-win__foot">Illustrative screen. Synthetic data, no real patients.</div>
+    </div>
+  );
+}
+
+function WeekTrack() {
+  return (
+    <div className="int-track" aria-hidden>
+      <div className="int-track__blocks">
+        {Array.from({ length: 12 }, (_, i) => (
+          <span key={i} className={i < 8 ? "is-practice" : "is-capstone"}>{i + 1}</span>
+        ))}
+      </div>
+      <div className="int-track__legend"><span>Weeks 1-8 · Practice</span><span>Weeks 9-12 · Capstone</span></div>
+    </div>
   );
 }
 
@@ -116,37 +133,44 @@ export function InternshipLanding() {
   return (
     <div className="int-page">
       {/* 1. Hero */}
-      <section className="int-hero">
-        <img className="int-hero__bg" src={`${IMG}/hero-campus.webp`} alt="" fetchPriority="high" decoding="async" />
-        <div className="int-hero__wash" />
-        <div className="int-wrap int-hero__body">
-          <span className="int-eyebrow">12-week applied programme · Next cohort starts {cohort.startsLabel}</span>
-          <h1 className="int-h1">An internship built from what employers actually ask freshers to do.</h1>
-          <p className="int-lead">
-            We read 164 entry-level job descriptions and built each week around a task they list. Eight weeks of
-            case practice, then four weeks of applied capstone work. For B.Pharm, Pharm.D, M.Pharm and Life
-            Sciences graduates.
-          </p>
-          <div className="int-actions">
-            <WaButton hero refCode="INT-HERO" source="int_hero" />
-            <Link to="/career-assessment" className="arzon-button-secondary">
-              Try the free 40-question Drug Safety test first
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+      <section className="int-hero2">
+        <div className="int-wrap int-hero2__grid">
+          <div>
+            <span className="int-brandchip">
+              <img src="/brand/arzon-icon.webp" alt="" width={18} height={18} />
+              Arzon Global · 12-week programme · Next cohort {cohort.startsLabel}
+            </span>
+            <h1 className="int-h1 int-h1--xl">
+              An internship built from <em>what employers actually ask</em> freshers to do.
+            </h1>
+            <p className="int-lead">
+              We read 164 entry-level job descriptions and built each week around a task they list. Eight weeks of
+              case practice, then four weeks of applied capstone work. For B.Pharm, Pharm.D, M.Pharm and Life
+              Sciences graduates.
+            </p>
+            <div className="int-actions">
+              <WaButton hero refCode="INT-HERO" source="int_hero" />
+              <Link to="/career-assessment" className="arzon-button-secondary">
+                Try the free 40-question Drug Safety test first
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <p className="int-note">
+              Opens WhatsApp with your message ready. You can edit it before sending. The test gives an instant
+              scorecard and needs no payment.
+            </p>
+            <ul className="int-trust">
+              <li>Madhapur, Hyderabad centre</li>
+              <li>MSME registered</li>
+              <li>{PROOF.iso.number} certified organisation</li>
+              <li>Fees published, no loans</li>
+              <li>Certificates verifiable at /verify</li>
+            </ul>
           </div>
-          <p className="int-note">
-            Opens WhatsApp with your message ready. You can edit it before sending. The test gives an instant
-            scorecard and needs no payment.
-          </p>
-          <ul className="int-trust">
-            <li>Madhapur, Hyderabad centre</li>
-            <li>MSME registered</li>
-            <li>{PROOF.iso.number} certified organisation</li>
-            <li>Fees published, no loans</li>
-            <li>Certificates verifiable at /verify</li>
-          </ul>
-          <a className="int-scrollcue" href="#story" aria-label="Scroll to the story">Scroll</a>
-          <div className="int-callout int-callout--glass">
+          <CaseWorkspace />
+        </div>
+        <div className="int-wrap">
+          <div className="int-callout">
             <strong>No job guarantee.</strong> No institute controls how many freshers a company hires. We
             control whether you can do the work when it's handed to you: cases processed, narratives written,
             mock interviews done. That is what you pay for.
@@ -154,15 +178,61 @@ export function InternshipLanding() {
         </div>
       </section>
 
-      <div id="story" />
-      <Chapter
-        n="01"
-        title="Know where you stand, before you pay."
-        line="Forty scenario questions. One pass mark. A scorecard that shows exactly where you lost marks."
-        img="lab"
-        alt="Dimly lit lab with molecular graphics"
-        illustrative
-      />
+      {/* Facts band: only numbers stated elsewhere on this page */}
+      <section className="int-stats" aria-label="The programme in numbers">
+        <div className="int-wrap int-stats__row">
+          {[
+            ["164", "entry-level job descriptions read"],
+            ["12", "weeks: 8 practice + 4 capstone"],
+            ["40", "question free diagnostic"],
+            ["75%", "diagnostic pass mark"],
+            [FEE_TIERS[0].price, "starting fee, all-inclusive"],
+          ].map(([n, l]) => (
+            <div key={l} className="int-stat int-reveal">
+              <div className="int-stat__n">{n}</div>
+              <div className="int-stat__l">{l}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works: three product moments */}
+      <section className="int-section">
+        <div className="int-wrap">
+          <span className="int-eyebrow">How it works</span>
+          <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+            Test. Practise. Prove it.
+          </h2>
+          <div className="int-bento">
+            <article className="int-tile int-reveal">
+              <span className="int-tile__step">1 · Test</span>
+              <h3 className="int-h3">Find your gaps in 40 questions</h3>
+              <p>Scenario questions on case validity, coding, reporting clocks and narratives. Instant scorecard by topic.</p>
+              <div className="int-mock int-mock--score" aria-hidden>
+                {["Case validity", "Event coding", "Reporting clocks", "Narratives"].map((t) => (
+                  <div key={t} className="int-mock__bar"><span>{t}</span><i /></div>
+                ))}
+                <small>Layout preview. Your scorecard shows your own marks.</small>
+              </div>
+              <Link to="/career-assessment" className="int-tile__link">Take the free diagnostic <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            </article>
+            <article className="int-tile int-tile--dark int-reveal">
+              <span className="int-tile__step">2 · Practise</span>
+              <h3 className="int-h3">Eight weeks on real tasks, four on a capstone</h3>
+              <p>Each week is built around a task job descriptions list. Cases are reviewed by people with pharma training.</p>
+              <WeekTrack />
+              <a href="#fees" className="int-tile__link">See tracks and fees <ArrowRight className="h-4 w-4" aria-hidden /></a>
+            </article>
+            <article className="int-tile int-reveal">
+              <span className="int-tile__step">3 · Prove</span>
+              <h3 className="int-h3">A certificate anyone can verify</h3>
+              <p>Employers check it by QR code and unique ID. No logins, no emails to us.</p>
+              <img className="int-tile__img" src={`${IMG}/sample-certificate.webp`} alt="Sample Arzon internship certificate with QR code" loading="lazy" decoding="async" />
+              <Link to="/verify" className="int-tile__link">Open /verify <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            </article>
+          </div>
+        </div>
+      </section>
 
       {/* 2. Try it free + roles */}
       <section className="int-section int-section--white">
@@ -203,14 +273,6 @@ export function InternshipLanding() {
         </div>
       </section>
 
-      <Chapter
-        n="02"
-        title="Pick the desk you want to sit at."
-        line="Four roles. Each starts from the tasks real entry-level job descriptions list on day one."
-        img="work-desk"
-        alt="Pharmacovigilance associate at a dual-monitor workstation"
-        illustrative
-      />
 
       <section className="int-section">
         <div className="int-wrap">
@@ -248,14 +310,6 @@ export function InternshipLanding() {
         </div>
       </section>
 
-      <Chapter
-        n="03"
-        title="Twelve weeks. One task at a time."
-        line="Eight weeks of case practice with feedback. Four weeks of applied capstone work you can show."
-        img="masterclass"
-        alt="Mentor-led working session in a modern office"
-        illustrative
-      />
 
       {/* 3. 12 weeks */}
       <section className="int-section int-section--white">
@@ -297,13 +351,6 @@ export function InternshipLanding() {
         </div>
       </section>
 
-      <Chapter
-        n="04"
-        title="Real places. Real paperwork."
-        line="What you can open, verify and visit before you enrol."
-        img="event-malla-reddy"
-        alt="Arzon Global team at a university conference"
-      />
 
       <section className="int-section int-section--white">
         <div className="int-wrap">

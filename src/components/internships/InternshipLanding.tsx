@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, X, MessageCircle, ArrowRight, ShieldCheck, BadgeCheck, MapPin, Building2, Tv } from "lucide-react";
+import { Check, MessageCircle, ArrowRight, ShieldCheck, BadgeCheck, MapPin, Building2, Tv } from "lucide-react";
 import "@/styles/internships.css";
 import { WhatsAppLink } from "@/components/common/WhatsAppLink";
 import {
@@ -136,8 +136,22 @@ export function InternshipLanding() {
 
   return (
     <div className="int-page">
+      <nav className="int-localnav" aria-label="On this page">
+        <div className="int-wrap int-localnav__row">
+          <a href="#top" className="int-localnav__title">Internships</a>
+          <div className="int-localnav__links">
+            <a href="#what-you-get">What you get</a>
+            <a href="#weeks">12 weeks</a>
+            <a href="#fees">Fees</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <WaButton refCode="INT-LOCALNAV" source="int_localnav" message={heroMessage} className="int-localnav__cta">
+            Chat
+          </WaButton>
+        </div>
+      </nav>
       {/* 1. Hero */}
-      <section className="int-hero2">
+      <section className="int-hero2" id="top">
         <div className="int-wrap int-hero2__grid">
           <div>
             <span className="int-brandchip">
@@ -186,13 +200,6 @@ export function InternshipLanding() {
             </ul>
           </div>
           <CaseWorkspace />
-        </div>
-        <div className="int-wrap">
-          <div className="int-callout">
-            <strong>No job guarantee.</strong> No institute controls how many freshers a company hires. We
-            control whether you can do the work when it's handed to you: cases processed, narratives written,
-            mock interviews done. That is what you pay for.
-          </div>
         </div>
       </section>
 
@@ -346,7 +353,7 @@ export function InternshipLanding() {
 
       {/* 3. 12 weeks as a timeline */}
       <section className="int-section int-section--white" id="weeks">
-        <div className="int-wrap int-split">
+        <div className="int-wrap">
           <div className="int-split__aside">
             <span className="int-eyebrow">The 12 weeks</span>
             <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
@@ -463,8 +470,10 @@ export function InternshipLanding() {
           <div className="int-plans">
             {FEE_TIERS.map((tier) => {
               const featured = tier.id === "recruiter";
-              const included = tier.features.filter((f) => f.included);
-              const missing = tier.features.filter((f) => !f.included);
+              const idx = FEE_TIERS.indexOf(tier);
+              const prev = idx > 0 ? FEE_TIERS[idx - 1] : null;
+              const prevIncluded = new Set(prev ? prev.features.filter((f) => f.included).map((f) => f.label) : []);
+              const adds = tier.features.filter((f) => f.included && !prevIncluded.has(f.label));
               return (
                 <article key={tier.id} className={`int-plan int-reveal ${featured ? "is-featured" : ""}`}>
                   {featured ? <span className="int-plan__flag">Our recommendation for most students</span> : null}
@@ -482,18 +491,41 @@ export function InternshipLanding() {
                   >
                     {`Ask about ${tier.name}`}
                   </WaButton>
+                  {prev ? <p className="int-plan__plus">Everything in {prev.name}, plus:</p> : null}
                   <ul className="int-plan__list">
-                    {included.map((f) => (
+                    {adds.map((f) => (
                       <li key={f.label}><Check className="h-4 w-4" aria-hidden />{f.label}</li>
-                    ))}
-                    {missing.map((f) => (
-                      <li key={f.label} className="is-off"><X className="h-4 w-4" aria-hidden />{f.label}</li>
                     ))}
                   </ul>
                 </article>
               );
             })}
           </div>
+          <details className="int-compare">
+            <summary>Compare every feature</summary>
+            <div className="int-compare__wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    {FEE_TIERS.map((t) => (<th key={t.id} scope="col">{t.name}</th>))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {FEE_TIERS[0].features.map((f, i) => (
+                    <tr key={f.label}>
+                      <th scope="row">{f.label}</th>
+                      {FEE_TIERS.map((t) => (
+                        <td key={t.id}>
+                          {t.features[i].included ? <Check className="h-4 w-4" aria-label="Included" /> : <span className="int-dash" aria-label="Not included">–</span>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
           <div className="int-feenote">
             <strong>Fees are non-refundable once your enrolment is confirmed.</strong> That is why the diagnostic and
             sample case are free. Read the{" "}
@@ -600,7 +632,7 @@ export function InternshipLanding() {
       </section>
 
       {/* 9. FAQ */}
-      <section className="int-section int-section--white">
+      <section className="int-section int-section--white" id="faq">
         <div className="int-wrap int-split">
           <div className="int-split__aside">
             <span className="int-eyebrow">FAQ</span>

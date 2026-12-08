@@ -1,6 +1,6 @@
 export const SEATS_LEFT = 4; // legacy, do not surface in copy
-export const BATCH_DATE_LABEL = "30 Aug";
-export const BATCH_DATE_ISO = "2026-08-30T19:30:00+05:30";
+export const BATCH_DATE_LABEL = "21 Dec";
+export const BATCH_DATE_ISO = "2026-12-21T00:00:00+05:30";
 export const PRICE_ESSENTIAL = "₹14,999";
 export const PRICE_CAREER = "₹24,999";
 export const PRICE_ELITE = "₹39,999";
@@ -28,6 +28,7 @@ export const PRIMARY_CTA_LABELS = [
   "Browse programmes",
   "Take the free career assessment",
   "Start with career guidance",
+  "Chat on WhatsApp",
 ] as const;
 export type PrimaryCtaLabel = (typeof PRIMARY_CTA_LABELS)[number];
 
@@ -88,6 +89,25 @@ export type AcriDimensionId = (typeof ACRI_DIMENSIONS)[number]["id"];
 export const waLink = (text: string) =>
   `https://wa.me/${COUNSELLOR_PHONE}?text=${encodeURIComponent(text)}`;
 
+/**
+ * Prefilled WhatsApp messages. The internship sentence is fixed wording and
+ * must not be edited. The second line (`Ref: ...`) tells counsellors which
+ * button the student used; the `source` tag for analytics lives on the link.
+ */
+export const INTERNSHIP_WA_MESSAGE =
+  "Hi, I'm interested in joining your internship program. Please share the program details, curriculum, duration, fees, and enrollment process.";
+
+export const WA_ROLE_MESSAGES = {
+  pv: "Hi, I'm interested in Arzon's Pharmacovigilance programme. Please share the curriculum, duration, fees, and enrollment process.",
+  cdm: "Hi, I'm interested in Arzon's Clinical Data Management programme. Please share the curriculum, duration, fees, and enrollment process.",
+  mc: "Hi, I'm interested in Arzon's Medical Coding programme. Please share the curriculum, duration, fees, and enrollment process.",
+  ra: "Hi, I'm interested in Arzon's Regulatory Affairs programme. Please share the curriculum, duration, fees, and enrollment process.",
+} as const;
+export type WaRoleKey = keyof typeof WA_ROLE_MESSAGES;
+
+/** Message body plus a one-line reference so counsellors can see the placement. */
+export const waMessageWithRef = (body: string, ref: string) => `${body}\nRef: ${ref}`;
+
 export const scrollToApply = () => {
   if (typeof document === "undefined") return;
   const el = document.getElementById("apply");
@@ -135,6 +155,15 @@ export const COHORTS: Cohort[] = [
     startsLabel: "11 Nov 2026",
     startsISO: "2026-11-11T00:00:00+05:30",
     applicationsCloseISO: "2026-11-04T23:59:00+05:30",
+    status: "open",
+  },
+  {
+    id: "dec-2026",
+    label: "December 2026",
+    startsLabel: "21 Dec 2026",
+    startsISO: "2026-12-21T00:00:00+05:30",
+    // Same 7-day lead as earlier cohorts. [VERIFY: confirm the real cut-off date]
+    applicationsCloseISO: "2026-12-14T23:59:00+05:30",
     status: "open",
   },
 ];

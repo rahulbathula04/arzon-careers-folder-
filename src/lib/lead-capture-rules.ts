@@ -80,9 +80,11 @@ export function isEligibleForLeadCapture(pathname: string): boolean {
     return true;
   }
 
-  // Quiet Zones: Never interrupt on active test terminal (/career-engine/test, /acri/test) or admin
+  // Quiet Zones: Never interrupt on active test terminal (/career-engine/test, /acri/test) or admin.
+  // /internships is the WhatsApp landing page: a popup there competes with its one primary action.
   if (
     pathname.startsWith("/admin") ||
+    pathname.startsWith("/internships") ||
     pathname.startsWith("/career-engine/test") ||
     pathname.startsWith("/acri/test")
   ) {

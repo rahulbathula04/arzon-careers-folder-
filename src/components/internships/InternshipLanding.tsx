@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X, MessageCircle, ArrowRight, ShieldCheck } from "lucide-react";
 import "@/styles/internships.css";
@@ -128,6 +128,10 @@ function useReveal() {
 
 export function InternshipLanding() {
   const cohort = NEXT_COHORT;
+  const [degree, setDegree] = useState<string | null>(null);
+  const [roleKey, setRoleKey] = useState<string>(INTERNSHIP_ROLES[0].key);
+  const activeRole = INTERNSHIP_ROLES.find((r) => r.key === roleKey) ?? INTERNSHIP_ROLES[0];
+  const heroMessage = degree ? `${INTERNSHIP_WA_MESSAGE} I'm a ${degree} student.` : INTERNSHIP_WA_MESSAGE;
   useReveal();
 
   return (
@@ -148,8 +152,22 @@ export function InternshipLanding() {
               case practice, then four weeks of applied capstone work. For B.Pharm, Pharm.D, M.Pharm and Life
               Sciences graduates.
             </p>
+            <fieldset className="int-chips">
+              <legend>I'm studying</legend>
+              {["B.Pharm", "Pharm.D", "M.Pharm", "B.Sc / M.Sc Life Sciences", "Other"].map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className={`int-chip ${degree === d ? "is-on" : ""}`}
+                  aria-pressed={degree === d}
+                  onClick={() => setDegree(degree === d ? null : d)}
+                >
+                  {d}
+                </button>
+              ))}
+            </fieldset>
             <div className="int-actions">
-              <WaButton hero refCode="INT-HERO" source="int_hero" />
+              <WaButton hero refCode="INT-HERO" source="int_hero" message={heroMessage} />
               <Link to="/career-assessment" className="arzon-button-secondary">
                 Try the free 40-question Drug Safety test first
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -274,33 +292,88 @@ export function InternshipLanding() {
       </section>
 
 
+      {/* What you get: a precise receipt */}
+      <section className="int-section int-section--white" id="what-you-get">
+        <div className="int-wrap">
+          <span className="int-eyebrow">What you get</span>
+          <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+            Exactly what is in the box. And what is not.
+          </h2>
+          <div className="int-receipt">
+            <div className="int-receipt__col int-reveal">
+              <h3 className="int-h3">In every track</h3>
+              <ul className="int-ticks">
+                <li><b>Free 40-question diagnostic</b> with an instant scorecard. 75% is the pass bar.</li>
+                <li><b>12 weeks, one task per week.</b> Weeks 1-8 practice, weeks 9-12 capstone, built from 164 entry-level job descriptions.</li>
+                <li><b>Role deliverables you can show:</b> {INTERNSHIP_ROLES[0].produce.toLowerCase()} for Pharmacovigilance; other roles listed below.</li>
+                <li><b>Completion certificate</b> with a public /verify link, QR code and unique ID.</li>
+                <li><b>Practice on Arzon's own simulators</b> (Argus-style case simulator, EDC discrepancy simulation).</li>
+              </ul>
+            </div>
+            <div className="int-receipt__col int-reveal">
+              <h3 className="int-h3">On Recruiter and 1-on-1</h3>
+              <ul className="int-ticks">
+                <li><b>8 weeks of live mentor sessions</b> and live case walkthroughs.</li>
+                <li><b>Your cases reviewed</b> by people with pharma training. Mentor answers to your doubts.</li>
+                <li><b>1:1 mock interviews</b> built on real case tasks, plus CV and LinkedIn review.</li>
+              </ul>
+              <p className="int-small">1-on-1 adds a senior mentor paired with you, priority interview preparation and an ATS CV and LinkedIn rewrite.</p>
+            </div>
+            <div className="int-receipt__col int-receipt__col--no int-reveal">
+              <h3 className="int-h3">Not in the box</h3>
+              <ul className="int-crosses">
+                <li><b>No job guarantee</b> and no placement promise.</li>
+                <li><b>No licensed Oracle Argus or Medidata RAVE.</b> You practise the workflow on our simulators.</li>
+                <li><b>No loans, EMI or income-share.</b> One published fee per track.</li>
+                <li><b>No theory-only certificate.</b> Every certificate sits on work you did.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="int-section">
         <div className="int-wrap">
           <h2 className="int-h2">Start with the job you want.</h2>
           <p className="int-sub">Each role has its own tasks and deliverables. Same 12-week shape.</p>
-          <div className="int-grid int-grid--4">
+          <div className="int-tabs" role="tablist" aria-label="Choose a role">
             {INTERNSHIP_ROLES.map((role) => (
-              <div key={role.key} className="int-card">
-                <span className={`int-tag ${role.status === "open" ? "int-tag--open" : ""}`}>
-                  {role.status === "open" ? "Flagship track, open now" : "Enquire for details"}
-                </span>
-                <h3 className="int-h3">{role.name}</h3>
-                <p>
-                  <strong>Day-1 tasks from job descriptions:</strong> {role.tasks}
-                </p>
-                <p>
-                  <strong>You produce:</strong> {role.produce}
-                </p>
-                <WaButton
-                  refCode={role.ref}
-                  source={`int_role_${role.key}`}
-                  message={role.message}
-                  className="arzon-button-secondary"
-                >
-                  {`Ask about ${role.name}`}
-                </WaButton>
-              </div>
+              <button
+                key={role.key}
+                type="button"
+                role="tab"
+                aria-selected={role.key === roleKey}
+                className={`int-tab ${role.key === roleKey ? "is-on" : ""}`}
+                onClick={() => setRoleKey(role.key)}
+              >
+                {role.name}
+              </button>
             ))}
+          </div>
+          <div className="int-rolepanel" role="tabpanel">
+            <div>
+              <span className={`int-tag ${activeRole.status === "open" ? "int-tag--open" : ""}`}>
+                {activeRole.status === "open" ? "Flagship track, open now" : "Enquire for details"}
+              </span>
+              <h3 className="int-h3 int-h3--xl">{activeRole.name}</h3>
+            </div>
+            <dl className="int-dl">
+              <div>
+                <dt>Day-1 tasks from job descriptions</dt>
+                <dd>{activeRole.tasks}</dd>
+              </div>
+              <div>
+                <dt>You produce</dt>
+                <dd>{activeRole.produce}</dd>
+              </div>
+            </dl>
+            <WaButton
+              refCode={activeRole.ref}
+              source={`int_role_${activeRole.key}`}
+              message={degree ? `${activeRole.message} I'm a ${degree} student.` : activeRole.message}
+            >
+              {`Ask about ${activeRole.name}`}
+            </WaButton>
           </div>
           <p className="int-small" style={{ marginTop: "1rem" }}>
             You practise on Arzon's Argus-style case simulator and EDC discrepancy simulation, not licensed Oracle
@@ -425,10 +498,13 @@ export function InternshipLanding() {
             tracks; Foundation is self-paced.
           </p>
           <div className="int-grid int-grid--3">
-            <div className="int-card">
-              <h3 className="int-h3">Mohamed Kumail Abbas</h3>
-              <p>M.Pharm. Pharmacovigilance mentor.</p>
-            </div>
+            <figure className="int-mentor">
+              <img src="/images/mentor-kumail.jpg" alt="Mohamed Kumail Abbas, Pharmacovigilance mentor" loading="lazy" decoding="async" width={320} height={320} />
+              <figcaption>
+                <b>Mohamed Kumail Abbas</b>
+                <span>M.Pharm. Pharmacovigilance mentor.</span>
+              </figcaption>
+            </figure>
           </div>
           <p className="int-small" style={{ marginTop: "1rem" }}>
             Mentors for Clinical Data Management, Medical Coding and Regulatory Affairs are being finalised. Ask us on

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, X, MessageCircle, ArrowRight, ShieldCheck } from "lucide-react";
+import { Check, X, MessageCircle, ArrowRight, ShieldCheck, BadgeCheck, MapPin, Building2, Tv } from "lucide-react";
 import "@/styles/internships.css";
 import { WhatsAppLink } from "@/components/common/WhatsAppLink";
 import {
@@ -252,46 +252,6 @@ export function InternshipLanding() {
         </div>
       </section>
 
-      {/* 2. Try it free + roles */}
-      <section className="int-section int-section--white">
-        <div className="int-wrap">
-          <span className="int-eyebrow">Before you spend ₹1</span>
-          <h2 className="int-h2" style={{ marginTop: "0.75rem" }}>
-            Find out if you can do the job. Free.
-          </h2>
-          <p className="int-sub">The programme mirrors real job descriptions, so we can test you on the real tasks.</p>
-          <div className="int-grid int-grid--2">
-            <div className="int-card">
-              <h3 className="int-h3">40-question Drug Safety diagnostic</h3>
-              <p>
-                Scenario questions on case validity, event coding, reporting clocks and narratives. 75% is the pass
-                bar. You get an instant scorecard showing where you lost marks.
-              </p>
-              <Link to="/career-assessment" className="arzon-button-secondary">
-                Take the free diagnostic
-              </Link>
-            </div>
-            <div className="int-card">
-              <h3 className="int-h3">Sample case</h3>
-              <p>
-                Work through one synthetic safety case the way a junior associate does: check whether it is valid,
-                code the event, work out the reporting clock. Synthetic data only, no real patient records. Ask us on
-                WhatsApp for the sample.
-              </p>
-              <WaButton
-                refCode="INT-SAMPLE"
-                source="int_sample_case"
-                message="Hi, I'd like to try the sample case. Please share the link and the program details."
-                className="arzon-button-secondary"
-              >
-                Ask for the sample case
-              </WaButton>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
       {/* What you get: a precise receipt */}
       <section className="int-section int-section--white" id="what-you-get">
         <div className="int-wrap">
@@ -384,363 +344,276 @@ export function InternshipLanding() {
       </section>
 
 
-      {/* 3. 12 weeks */}
-      <section className="int-section int-section--white">
-        <div className="int-wrap">
-          <h2 className="int-h2">Eight weeks of practice. Four weeks of proof.</h2>
-          <p className="int-sub">
-            Shown for Pharmacovigilance. The other roles follow the same 8 + 4 shape with their own deliverables.
-          </p>
-          <div className="int-table-wrap">
-            <table className="int-table int-table--stack">
-              <thead>
-                <tr>
-                  <th scope="col">Weeks</th>
-                  <th scope="col">Focus</th>
-                  <th scope="col">What you do</th>
-                  <th scope="col">What you hand in</th>
-                </tr>
-              </thead>
-              <tbody>
-                {TWELVE_WEEKS.map((w) => (
-                  <tr key={w.weeks}>
-                    <td data-label="Week">{w.weeks}</td>
-                    <td data-label="Focus">{w.focus}</td>
-                    <td data-label="What you do">{w.doing}</td>
-                    <td data-label="What you hand in">{w.handIn}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {/* 3. 12 weeks as a timeline */}
+      <section className="int-section int-section--white" id="weeks">
+        <div className="int-wrap int-split">
+          <div className="int-split__aside">
+            <span className="int-eyebrow">The 12 weeks</span>
+            <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+              One task a week. Something to hand in every time.
+            </h2>
+            <p className="int-sub">
+              Shown for Pharmacovigilance. Other roles follow the same 8 + 4 shape with their own deliverables.
+              Foundation is self-paced; Recruiter and 1-on-1 add live sessions and mentor review.
+            </p>
+            <div className="int-legend">
+              <span><i className="is-practice" /> Weeks 1-8 · Practice</span>
+              <span><i className="is-capstone" /> Weeks 9-12 · Capstone</span>
+            </div>
+            <div className="int-actions">
+              <WaButton refCode="INT-MID" source="int_mid" message={heroMessage}>
+                Get the full syllabus on WhatsApp
+              </WaButton>
+            </div>
           </div>
-          <p className="int-small" style={{ marginTop: "1rem" }}>
-            Weeks 1 to 8 are the core job-description practice. Weeks 9 to 12 are the applied capstone. Foundation
-            learners work through the labs at their own pace. Recruiter and 1-on-1 learners add live mentor sessions
-            and mentor review of their work.
-          </p>
-          <div className="int-actions">
-            <WaButton refCode="INT-MID" source="int_mid" />
-          </div>
+          <ol className="int-timeline">
+            {TWELVE_WEEKS.map((w) => {
+              const first = parseInt(w.weeks, 10);
+              const capstone = first >= 9;
+              return (
+                <li key={w.weeks} className={`int-reveal ${capstone ? "is-capstone" : ""}`}>
+                  <span className="int-timeline__wk">
+                    <small>Week</small>
+                    {w.weeks}
+                  </span>
+                  <div className="int-timeline__body">
+                    <h3>{w.focus}</h3>
+                    <p>{w.doing}</p>
+                    <span className="int-handin">Hand in · {w.handIn}</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-
-      <section className="int-section int-section--white">
+      {/* 4. People and places */}
+      <section className="int-section">
         <div className="int-wrap">
-          <h2 className="int-h2 int-reveal">From our own events and records</h2>
-          <p className="int-sub">Photographs and documents from Arzon. Nothing here is stock or staged as a student.</p>
-          <div className="int-gallery">
+          <span className="int-eyebrow">People and places</span>
+          <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+            Real people review your work. You can meet them.
+          </h2>
+          <div className="int-people">
+            <article className="int-mentorcard int-reveal">
+              <img src="/images/mentor-kumail.jpg" alt="Mohamed Kumail Abbas, Pharmacovigilance mentor" loading="lazy" decoding="async" width={320} height={320} />
+              <div>
+                <span className="int-tile__step">Pharmacovigilance mentor</span>
+                <h3 className="int-h3 int-h3--xl">Mohamed Kumail Abbas</h3>
+                <p>M.Pharm. Reviews your cases on the Recruiter and 1-on-1 tracks. Not an auto-grader.</p>
+                <p className="int-small">
+                  Mentors for Clinical Data Management, Medical Coding and Regulatory Affairs are being finalised. Ask
+                  us who will review your work before you enrol.
+                </p>
+              </div>
+            </article>
             <figure className="int-shot int-reveal">
               <img src={`${IMG}/event-malla-reddy.webp`} alt="Arzon Global team with faculty at a university conference" loading="lazy" decoding="async" />
-              <figcaption>University conference appearance</figcaption>
+              <figcaption>Arzon team at a university conference</figcaption>
             </figure>
             <figure className="int-shot int-reveal">
               <img src={`${IMG}/event-malla-reddy-session.webp`} alt="Conference session with Arzon Global speakers" loading="lazy" decoding="async" />
               <figcaption>Conference session</figcaption>
             </figure>
-            <figure className="int-shot int-shot--doc int-reveal">
-              <img src={`${IMG}/sample-certificate.webp`} alt="Sample Arzon internship certificate with QR verification" loading="lazy" decoding="async" />
-              <figcaption>Sample internship certificate, verifiable at /verify</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Proof of work + mentors */}
-      <section className="int-section">
-        <div className="int-wrap">
-          <h2 className="int-h2">Look at the work before you enrol.</h2>
-          <p className="int-sub">Three things you can open right now.</p>
-          <div className="int-grid int-grid--3">
-            <div className="int-card">
-              <h3 className="int-h3">A sample certificate</h3>
-              <p>
-                See what you receive and how an employer checks it. Issued by an {PROOF.iso.number} QMS-certified
-                organisation. Anyone can verify it by QR code and unique ID.
-              </p>
-              <Link to="/verify" className="arzon-button-secondary">
-                Open /verify
-              </Link>
-            </div>
-            <div className="int-card">
-              <h3 className="int-h3">The free diagnostic</h3>
-              <p>Forty questions drawn from the same job-description tasks the programme trains.</p>
-              <Link to="/career-assessment" className="arzon-button-secondary">
-                Take the diagnostic
-              </Link>
-            </div>
-            <div className="int-card">
-              <h3 className="int-h3">A synthetic case, walked through</h3>
-              <p>
-                See one practice case from intake to narrative, with the checks made at each step. Synthetic data,
-                not real patients.
-              </p>
-              <WaButton
-                refCode="INT-WALKTHROUGH"
-                source="int_walkthrough"
-                message="Hi, please share the synthetic case walkthrough and the program details."
-                className="arzon-button-secondary"
-              >
-                Ask for the walkthrough
-              </WaButton>
-            </div>
           </div>
           <p className="int-small" style={{ marginTop: "1rem" }}>
-            We do not show student project cards until we have real ones, shown with the student's written
-            permission.
-          </p>
-
-          <h2 className="int-h2" style={{ marginTop: "2.5rem" }}>
-            Who reviews your work
-          </h2>
-          <p className="int-sub">
-            Your cases are reviewed by people with pharma training, not an auto-grader. On the Recruiter and 1-on-1
-            tracks; Foundation is self-paced.
-          </p>
-          <div className="int-grid int-grid--3">
-            <figure className="int-mentor">
-              <img src="/images/mentor-kumail.jpg" alt="Mohamed Kumail Abbas, Pharmacovigilance mentor" loading="lazy" decoding="async" width={320} height={320} />
-              <figcaption>
-                <b>Mohamed Kumail Abbas</b>
-                <span>M.Pharm. Pharmacovigilance mentor.</span>
-              </figcaption>
-            </figure>
-          </div>
-          <p className="int-small" style={{ marginTop: "1rem" }}>
-            Mentors for Clinical Data Management, Medical Coding and Regulatory Affairs are being finalised. Ask us on
-            WhatsApp who will review your work before you enrol.
+            Photographs from Arzon events. We don't show student project cards until we have real ones, shared with the
+            student's written permission.
           </p>
         </div>
       </section>
 
-      {/* 5. For / not for + fees */}
+      {/* 5. Fit check */}
       <section className="int-section int-section--white">
         <div className="int-wrap">
-          <h2 className="int-h2">A programme that isn't for everyone.</h2>
-          <div className="int-grid int-grid--2">
-            <div className="int-card">
-              <h3 className="int-h3">This is for you if</h3>
-              <ul className="int-list">
-                {FOR_YOU.map((t) => (
-                  <li key={t} className="is-yes">
-                    <Check className="h-4 w-4" aria-hidden />
-                    <span>{t}</span>
-                  </li>
-                ))}
+          <span className="int-eyebrow">Honest fit check</span>
+          <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+            Built for some students. Not for everyone.
+          </h2>
+          <div className="int-fit">
+            <div className="int-fit__col int-fit__col--yes int-reveal">
+              <h3 className="int-h3">You'll do well here if</h3>
+              <ul className="int-ticks">
+                {FOR_YOU.map((t) => (<li key={t}>{t}</li>))}
               </ul>
             </div>
-            <div className="int-card">
-              <h3 className="int-h3">This is not for you if</h3>
-              <ul className="int-list">
-                {NOT_FOR_YOU.map((t) => (
-                  <li key={t} className="is-no">
-                    <X className="h-4 w-4" aria-hidden />
-                    <span>{t}</span>
-                  </li>
-                ))}
+            <div className="int-fit__col int-reveal">
+              <h3 className="int-h3">Skip us if</h3>
+              <ul className="int-crosses">
+                {NOT_FOR_YOU.map((t) => (<li key={t}>{t}</li>))}
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="int-section int-section--blue" id="fees">
+      {/* 6. Fees */}
+      <section className="int-section int-fees" id="fees">
         <div className="int-wrap">
-          <h2 className="int-h2">Three tracks. One price each. Nothing added later.</h2>
-          <p className="int-sub">
-            Next cohort starts {cohort.startsLabel}. All-inclusive. No loans, no EMI, no income-share agreement.
-          </p>
-          <div className="int-grid int-grid--3">
-            {FEE_TIERS.map((tier) => (
-              <div key={tier.id} className={`int-card ${tier.id === "recruiter" ? "int-card--featured" : ""}`}>
-                <h3 className="int-h3">{tier.name}</h3>
-                <div className="int-price">{tier.price}</div>
-                <p>Best if: {tier.bestIf}</p>
-                <ul className="int-list">
-                  {tier.features.map((f) => (
-                    <li key={f.label} className={f.included ? "is-yes" : "is-no"}>
-                      {f.included ? <Check className="h-4 w-4" aria-hidden /> : <X className="h-4 w-4" aria-hidden />}
-                      <span>{f.label}</span>
-                    </li>
-                  ))}
-                </ul>
-                <WaButton
-                  refCode={tier.ref}
-                  source={`int_tier_${tier.id}`}
-                  className="arzon-button-primary"
-                >
-                  Ask about this track on WhatsApp
-                </WaButton>
-              </div>
+          <div className="int-center">
+            <span className="int-eyebrow">Fees</span>
+            <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+              Three tracks. One price each. Nothing added later.
+            </h2>
+            <p className="int-sub" style={{ marginInline: "auto" }}>
+              Next cohort starts {cohort.startsLabel}. All-inclusive. No loans, no EMI, no income-share agreement.
+            </p>
+          </div>
+          <div className="int-plans">
+            {FEE_TIERS.map((tier) => {
+              const featured = tier.id === "recruiter";
+              const included = tier.features.filter((f) => f.included);
+              const missing = tier.features.filter((f) => !f.included);
+              return (
+                <article key={tier.id} className={`int-plan int-reveal ${featured ? "is-featured" : ""}`}>
+                  {featured ? <span className="int-plan__flag">Our recommendation for most students</span> : null}
+                  <h3 className="int-plan__name">{tier.name}</h3>
+                  <p className="int-plan__fit">{tier.bestIf}</p>
+                  <div className="int-plan__price">
+                    {tier.price}
+                    <small>one-time, all-inclusive</small>
+                  </div>
+                  <WaButton
+                    refCode={tier.ref}
+                    source={`int_tier_${tier.id}`}
+                    message={`Hi, I'm interested in the ${tier.name} track (${tier.price}) of your internship program. Please share the enrollment process.${degree ? ` I'm a ${degree} student.` : ""}`}
+                    className={featured ? "arzon-button-primary" : "arzon-button-secondary"}
+                  >
+                    {`Ask about ${tier.name}`}
+                  </WaButton>
+                  <ul className="int-plan__list">
+                    {included.map((f) => (
+                      <li key={f.label}><Check className="h-4 w-4" aria-hidden />{f.label}</li>
+                    ))}
+                    {missing.map((f) => (
+                      <li key={f.label} className="is-off"><X className="h-4 w-4" aria-hidden />{f.label}</li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+          <div className="int-feenote">
+            <strong>Fees are non-refundable once your enrolment is confirmed.</strong> That is why the diagnostic and
+            sample case are free. Read the{" "}
+            <Link to="/refund" className="int-link">full refund policy</Link>. No track includes a job guarantee.
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Reviews */}
+      <section className="int-section int-section--white">
+        <div className="int-wrap">
+          <span className="int-eyebrow">What learners say</span>
+          <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+            Read them where they were posted.
+          </h2>
+          <p className="int-sub">Third-party ratings are kept separate from feedback we collected ourselves.</p>
+          <div className="int-ratings">
+            {EXTERNAL_RATINGS.map((r) => (
+              <a key={r.platform} className="int-rating int-reveal" href={r.sourceUrl} target="_blank" rel="noreferrer noopener">
+                <span className="int-rating__n">{r.rating}<em>★</em></span>
+                <span className="int-rating__p">{r.platform}</span>
+                <span className="int-rating__c">{r.reviewCount} reviews · open source ↗</span>
+              </a>
             ))}
           </div>
-          <div className="int-callout">
-            <strong>Fees are non-refundable once your enrolment is confirmed.</strong> That is why the diagnostic
-            and sample case are free. Read the{" "}
-            <Link to="/refund" className="int-link">
-              full refund policy
-            </Link>
-            . No track includes a job guarantee.
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Reviews + public record */}
-      <section className="int-section int-section--white">
-        <div className="int-wrap">
-          <h2 className="int-h2">What past learners say, and where to check it.</h2>
-          <p className="int-sub">Third-party ratings are shown separately from feedback we collected ourselves.</p>
-
-          <h3 className="int-h3" style={{ marginTop: "1.5rem" }}>
-            Third-party ratings
-          </h3>
-          <div className="int-table-wrap">
-            <table className="int-table">
-              <thead>
-                <tr>
-                  <th scope="col">Platform</th>
-                  <th scope="col">Rating</th>
-                  <th scope="col">Count</th>
-                  <th scope="col">Link</th>
-                </tr>
-              </thead>
-              <tbody>
-                {EXTERNAL_RATINGS.map((r) => (
-                  <tr key={r.platform}>
-                    <td>{r.platform}</td>
-                    <td>{r.rating}★</td>
-                    <td>{r.reviewCount}</td>
-                    <td>
-                      <a className="int-link" href={r.sourceUrl} target="_blank" rel="noreferrer noopener">
-                        View on {r.platform.split(" ")[0]}
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="int-small" style={{ marginTop: "0.5rem" }}>
-            Counts as recorded in our review registry. Open each link for the live figure.
-          </p>
-
           {THIRD_PARTY_REVIEWS.length > 0 ? (
-            <div className="int-grid int-grid--3">
+            <div className="int-quotes">
               {THIRD_PARTY_REVIEWS.map((r) => (
-                <figure key={r.id} className="int-card int-quote">
-                  <blockquote>{r.body}</blockquote>
+                <figure key={r.id} className="int-quote2 int-reveal">
+                  <blockquote>“{r.body}”</blockquote>
                   <figcaption>
-                    {r.author}
-                    {r.degree ? `, ${r.degree}` : ""} · {r.sourceLabel} ·{" "}
-                    <a className="int-link" href={r.sourceUrl} target="_blank" rel="noreferrer noopener">
-                      Source
-                    </a>
+                    <span className="int-avatar" aria-hidden>{r.author.charAt(0)}</span>
+                    <span>
+                      <b>{r.author}</b>
+                      {r.degree ? `, ${r.degree}` : ""}
+                      <small>
+                        {r.sourceLabel} ·{" "}
+                        <a className="int-link" href={r.sourceUrl} target="_blank" rel="noreferrer noopener">Source</a>
+                      </small>
+                    </span>
                   </figcaption>
                 </figure>
               ))}
             </div>
           ) : null}
-
-          <h3 className="int-h3" style={{ marginTop: "2rem" }}>
-            Feedback collected by Arzon
-          </h3>
-          <p className="int-small">
-            Published by Arzon from its career workshop. This is first-party feedback, not an independent review.
-          </p>
-          <div className="int-grid int-grid--3">
-            {FIRST_PARTY_REVIEWS.map((r) => (
-              <figure key={r.id} className="int-card int-quote">
-                <blockquote>{r.body}</blockquote>
-                <figcaption>
-                  {r.author}
-                  {r.degree ? `, ${r.degree}` : ""} · {r.sourceLabel}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <details className="int-firstparty">
+            <summary>Feedback collected by Arzon (first-party, not independent)</summary>
+            <div className="int-quotes">
+              {FIRST_PARTY_REVIEWS.map((r) => (
+                <figure key={r.id} className="int-quote2">
+                  <blockquote>“{r.body}”</blockquote>
+                  <figcaption>
+                    <span className="int-avatar" aria-hidden>{r.author.charAt(0)}</span>
+                    <span><b>{r.author}</b>{r.degree ? `, ${r.degree}` : ""}<small>{r.sourceLabel}</small></span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </details>
           <p style={{ marginTop: "1rem" }}>
-            <Link to="/reviews" className="int-link">
-              Read all sourced reviews
-            </Link>
+            <Link to="/reviews" className="int-link">Read all sourced reviews</Link>
           </p>
         </div>
       </section>
 
+      {/* 8. Check us */}
       <section className="int-section">
         <div className="int-wrap">
-          <h2 className="int-h2">Check us before you trust us.</h2>
-          <p className="int-sub">Every item links to its source.</p>
-          <div className="int-table-wrap">
-            <table className="int-table">
-              <thead>
-                <tr>
-                  <th scope="col">Item</th>
-                  <th scope="col">What it is</th>
-                  <th scope="col">Check it</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Certificates</td>
-                  <td>
-                    Issued by an {PROOF.iso.number} QMS-certified organisation. Verify any certificate by QR code and
-                    unique ID.
-                  </td>
-                  <td>
-                    <Link to="/verify" className="int-link">
-                      /verify
-                    </Link>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Our centre</td>
-                  <td>
-                    1st floor, S Chandra Reddy Towers, 100 Feet Rd, Ayyappa Society, VIP Hills, Jaihind Enclave,
-                    Madhapur, Hyderabad 500081. Visit before you decide.
-                  </td>
-                  <td>
-                    <a className="int-link" href={ADDRESS.mapsUrl} target="_blank" rel="noreferrer noopener">
-                      Google Maps
-                    </a>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Registration</td>
-                  <td>Registered as an MSME under Udyam with the Government of India.</td>
-                  <td>
-                    <a className="int-link" href={PROOF.msme.verifyUrl} target="_blank" rel="noreferrer noopener">
-                      Udyam portal
-                    </a>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Public launch</td>
-                  <td>TASK officials attended our Hyderabad launch on {PROOF.inaugurationDate}.</td>
-                  <td>
-                    <a className="int-link" href={LINKS.mediaETV.watch} target="_blank" rel="noreferrer noopener">
-                      ETV Telangana
-                    </a>
-                    {" · "}
-                    <a
-                      className="int-link"
-                      href={LINKS.mediaInauguration.watch}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      HYBIZ TV
-                    </a>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <span className="int-eyebrow">Check us first</span>
+          <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+            Don't take our word for it. Open these.
+          </h2>
+          <div className="int-checks">
+            <Link to="/verify" className="int-check int-reveal">
+              <BadgeCheck aria-hidden />
+              <b>Verify a certificate</b>
+              <span>QR code and unique ID. Issued by an {PROOF.iso.number} QMS-certified organisation.</span>
+            </Link>
+            <a href={ADDRESS.mapsUrl} target="_blank" rel="noreferrer noopener" className="int-check int-reveal">
+              <MapPin aria-hidden />
+              <b>Visit the Madhapur centre</b>
+              <span>1st floor, S Chandra Reddy Towers, 100 Feet Rd, Madhapur, Hyderabad 500081.</span>
+            </a>
+            <a href={PROOF.msme.verifyUrl} target="_blank" rel="noreferrer noopener" className="int-check int-reveal">
+              <Building2 aria-hidden />
+              <b>MSME registration</b>
+              <span>Registered under Udyam with the Government of India.</span>
+            </a>
+            <a href={LINKS.mediaETV.watch} target="_blank" rel="noreferrer noopener" className="int-check int-reveal">
+              <Tv aria-hidden />
+              <b>Our public launch</b>
+              <span>TASK officials attended on {PROOF.inaugurationDate}. ETV Telangana coverage.</span>
+            </a>
+            <WaButton
+              refCode="INT-SAMPLE"
+              source="int_sample_case"
+              message="Hi, I'd like to try the sample case. Please share the link and the program details."
+              className="int-check int-check--wa int-reveal"
+            >
+              Try a synthetic sample case free
+            </WaButton>
           </div>
         </div>
       </section>
 
-      {/* 7. FAQ */}
+      {/* 9. FAQ */}
       <section className="int-section int-section--white">
-        <div className="int-wrap">
-          <h2 className="int-h2">Ten questions, answered plainly.</h2>
+        <div className="int-wrap int-split">
+          <div className="int-split__aside">
+            <span className="int-eyebrow">FAQ</span>
+            <h2 className="int-h2 int-h2--xl" style={{ marginTop: "0.75rem" }}>
+              Ten questions, answered plainly.
+            </h2>
+            <p className="int-sub">Not here? A real person answers on WhatsApp.</p>
+            <div className="int-actions">
+              <WaButton refCode="INT-FAQ" source="int_faq" message={heroMessage} className="arzon-button-secondary">
+                Ask your question
+              </WaButton>
+            </div>
+          </div>
           <div className="int-faq">
             {FAQS.map((f) => (
               <details key={f.q}>
@@ -752,33 +625,28 @@ export function InternshipLanding() {
         </div>
       </section>
 
-      {/* 8. Final */}
-      <section className="int-section int-final">
-        <div className="int-wrap">
-          <h2 className="int-h2">Still deciding? Ask us anything.</h2>
-          <p className="int-sub">
-            Fees, the {cohort.startsLabel} cohort, which role fits your degree. A real person answers on WhatsApp.
-          </p>
-          <div className="int-actions">
-            <WaButton refCode="INT-FINAL" source="int_final" />
+      {/* 10. Final */}
+      <section className="int-final">
+        <div className="int-wrap int-final__grid">
+          <div>
+            <h2 className="int-final__h">Your next 12 weeks can start {cohort.startsLabel}.</h2>
+            <p className="int-final__p">
+              Fees, the cohort, which role fits your degree. Ask on WhatsApp and a real person replies.
+            </p>
+            <div className="int-actions">
+              <WaButton refCode="INT-FINAL" source="int_final" message={heroMessage} />
+              <Link to="/career-assessment" className="int-final__ghost">
+                Or take the free diagnostic first <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <p className="int-final__small">
+              <ShieldCheck className="inline h-4 w-4" aria-hidden /> On a computer? Message {COUNSELLOR_PHONE_DISPLAY}{" "}
+              from WhatsApp Web.
+            </p>
           </div>
-          <p className="int-small" style={{ marginTop: "0.75rem" }}>
-            <ShieldCheck className="inline h-4 w-4" aria-hidden /> Chat from your phone, or message{" "}
-            {COUNSELLOR_PHONE_DISPLAY} from WhatsApp on your computer.
-          </p>
-          <p className="int-small" style={{ marginTop: "0.5rem" }}>
-            Arzon Global, 1st floor, S Chandra Reddy Towers, 100 Feet Rd, Ayyappa Society, VIP Hills, Jaihind
-            Enclave, Madhapur, Hyderabad 500081.{" "}
-            <a
-              href={ADDRESS.mapsUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              style={{ color: "inherit", textDecoration: "underline" }}
-            >
-              Open in Google Maps
-            </a>
-          </p>
-          <CallbackFallback source="int_final" />
+          <div className="int-final__form">
+            <CallbackFallback source="int_final" />
+          </div>
         </div>
       </section>
     </div>

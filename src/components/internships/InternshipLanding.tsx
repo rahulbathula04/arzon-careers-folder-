@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, X, MessageCircle, ArrowRight, ShieldCheck } from "lucide-react";
 import "@/styles/internships.css";
@@ -53,14 +54,72 @@ const THIRD_PARTY_REVIEWS = REVIEWS.filter(
 
 const FIRST_PARTY_REVIEWS = REVIEWS.filter((r) => r.sourceKind === "first-party").slice(0, 3);
 
+
+const IMG = "/images/internships";
+
+/** Full-bleed story chapter: photo, dark wash, big line. */
+function Chapter({
+  n,
+  title,
+  line,
+  img,
+  alt,
+  illustrative = false,
+}: {
+  n: string;
+  title: string;
+  line: string;
+  img: string;
+  alt: string;
+  illustrative?: boolean;
+}) {
+  return (
+    <section className="int-chapter" aria-label={`Chapter ${n}: ${title}`}>
+      <img className="int-chapter__img" src={`${IMG}/${img}.webp`} alt={alt} loading="lazy" decoding="async" />
+      <div className="int-chapter__wash" />
+      <div className="int-wrap int-chapter__body int-reveal">
+        <span className="int-chapter__n">Chapter {n}</span>
+        <h2 className="int-chapter__title">{title}</h2>
+        <p className="int-chapter__line">{line}</p>
+      </div>
+      {illustrative ? <span className="int-chapter__tag">Illustrative image</span> : null}
+    </section>
+  );
+}
+
+function useReveal() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".int-reveal"));
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach((e) => e.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-in");
+            io.unobserve(en.target);
+          }
+        }),
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+}
+
 export function InternshipLanding() {
   const cohort = NEXT_COHORT;
+  useReveal();
 
   return (
     <div className="int-page">
       {/* 1. Hero */}
       <section className="int-hero">
-        <div className="int-wrap">
+        <img className="int-hero__bg" src={`${IMG}/hero-campus.webp`} alt="" fetchPriority="high" decoding="async" />
+        <div className="int-hero__wash" />
+        <div className="int-wrap int-hero__body">
           <span className="int-eyebrow">12-week applied programme · Next cohort starts {cohort.startsLabel}</span>
           <h1 className="int-h1">An internship built from what employers actually ask freshers to do.</h1>
           <p className="int-lead">
@@ -86,13 +145,24 @@ export function InternshipLanding() {
             <li>Fees published, no loans</li>
             <li>Certificates verifiable at /verify</li>
           </ul>
-          <div className="int-callout">
+          <a className="int-scrollcue" href="#story" aria-label="Scroll to the story">Scroll</a>
+          <div className="int-callout int-callout--glass">
             <strong>No job guarantee.</strong> No institute controls how many freshers a company hires. We
             control whether you can do the work when it's handed to you: cases processed, narratives written,
             mock interviews done. That is what you pay for.
           </div>
         </div>
       </section>
+
+      <div id="story" />
+      <Chapter
+        n="01"
+        title="Know where you stand, before you pay."
+        line="Forty scenario questions. One pass mark. A scorecard that shows exactly where you lost marks."
+        img="lab"
+        alt="Dimly lit lab with molecular graphics"
+        illustrative
+      />
 
       {/* 2. Try it free + roles */}
       <section className="int-section int-section--white">
@@ -133,6 +203,15 @@ export function InternshipLanding() {
         </div>
       </section>
 
+      <Chapter
+        n="02"
+        title="Pick the desk you want to sit at."
+        line="Four roles. Each starts from the tasks real entry-level job descriptions list on day one."
+        img="work-desk"
+        alt="Pharmacovigilance associate at a dual-monitor workstation"
+        illustrative
+      />
+
       <section className="int-section">
         <div className="int-wrap">
           <h2 className="int-h2">Start with the job you want.</h2>
@@ -168,6 +247,15 @@ export function InternshipLanding() {
           </p>
         </div>
       </section>
+
+      <Chapter
+        n="03"
+        title="Twelve weeks. One task at a time."
+        line="Eight weeks of case practice with feedback. Four weeks of applied capstone work you can show."
+        img="masterclass"
+        alt="Mentor-led working session in a modern office"
+        illustrative
+      />
 
       {/* 3. 12 weeks */}
       <section className="int-section int-section--white">
@@ -205,6 +293,35 @@ export function InternshipLanding() {
           </p>
           <div className="int-actions">
             <WaButton refCode="INT-MID" source="int_mid" />
+          </div>
+        </div>
+      </section>
+
+      <Chapter
+        n="04"
+        title="Real places. Real paperwork."
+        line="What you can open, verify and visit before you enrol."
+        img="event-malla-reddy"
+        alt="Arzon Global team at a university conference"
+      />
+
+      <section className="int-section int-section--white">
+        <div className="int-wrap">
+          <h2 className="int-h2 int-reveal">From our own events and records</h2>
+          <p className="int-sub">Photographs and documents from Arzon. Nothing here is stock or staged as a student.</p>
+          <div className="int-gallery">
+            <figure className="int-shot int-reveal">
+              <img src={`${IMG}/event-malla-reddy.webp`} alt="Arzon Global team with faculty at a university conference" loading="lazy" decoding="async" />
+              <figcaption>University conference appearance</figcaption>
+            </figure>
+            <figure className="int-shot int-reveal">
+              <img src={`${IMG}/event-malla-reddy-session.webp`} alt="Conference session with Arzon Global speakers" loading="lazy" decoding="async" />
+              <figcaption>Conference session</figcaption>
+            </figure>
+            <figure className="int-shot int-shot--doc int-reveal">
+              <img src={`${IMG}/sample-certificate.webp`} alt="Sample Arzon internship certificate with QR verification" loading="lazy" decoding="async" />
+              <figcaption>Sample internship certificate, verifiable at /verify</figcaption>
+            </figure>
           </div>
         </div>
       </section>

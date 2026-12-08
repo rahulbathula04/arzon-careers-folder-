@@ -13,6 +13,12 @@ type WhatsAppLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> &
   program_slug?: string | null;
   /** Optional extra props captured in analytics_events.props. */
   trackProps?: Record<string, unknown>;
+  /**
+   * When true (default, legacy behaviour) a returning visitor's cached profile
+   * is also saved as a counsellor lead on tap. Pass false on surfaces where the
+   * visitor has not been told this will happen.
+   */
+  logLead?: boolean;
   children?: ReactNode;
 };
 
@@ -22,7 +28,7 @@ type WhatsAppLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> &
  * onClick handlers intact.
  */
 export const WhatsAppLink = forwardRef<HTMLAnchorElement, WhatsAppLinkProps>(function WhatsAppLink(
-  { message, source, program_slug, trackProps, onClick, target, rel, ...rest },
+  { message, source, program_slug, trackProps, logLead = true, onClick, target, rel, ...rest },
   ref,
 ) {
   // Precompute the URL so a bad payload (rare - surrogate-pair /
@@ -82,7 +88,7 @@ export const WhatsAppLink = forwardRef<HTMLAnchorElement, WhatsAppLinkProps>(fun
         }
 
         // Auto-persist lead to counsellor pipeline if user profile exists locally
-        if (typeof window !== "undefined") {
+        if (logLead && typeof window !== "undefined") {
           try {
             let storedMobile = "";
             let storedName = "";

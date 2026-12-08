@@ -265,7 +265,7 @@ export function InternshipLanding() {
             Shown for Pharmacovigilance. The other roles follow the same 8 + 4 shape with their own deliverables.
           </p>
           <div className="int-table-wrap">
-            <table className="int-table">
+            <table className="int-table int-table--stack">
               <thead>
                 <tr>
                   <th scope="col">Weeks</th>
@@ -277,10 +277,10 @@ export function InternshipLanding() {
               <tbody>
                 {TWELVE_WEEKS.map((w) => (
                   <tr key={w.weeks}>
-                    <td>{w.weeks}</td>
-                    <td>{w.focus}</td>
-                    <td>{w.doing}</td>
-                    <td>{w.handIn}</td>
+                    <td data-label="Week">{w.weeks}</td>
+                    <td data-label="Focus">{w.focus}</td>
+                    <td data-label="What you do">{w.doing}</td>
+                    <td data-label="What you hand in">{w.handIn}</td>
                   </tr>
                 ))}
               </tbody>
